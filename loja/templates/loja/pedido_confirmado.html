@@ -1,0 +1,31 @@
+{% extends 'loja/base.html' %}
+
+{% block titulo %}Pedido confirmado - Pão &amp; Prosa{% endblock %}
+
+{% block conteudo %}
+    <div class="container mt-4">
+        <div class="col-lg-8 mx-auto">
+            <h1>Pedido confirmado!</h1>
+            <div class="alert alert-success">Obrigado, {{ pedido.nome }}.</div>
+
+            <div class="resumo">
+                <h2>Pedido nº {{ pedido.id }}</h2>
+                <ul class="list-unstyled">
+                    {% for item in pedido.itens.all %}
+                        <li class="d-flex justify-content-between gap-3 py-1">
+                            <span>{{ item.quantidade }} x {{ item.produto.nome }}</span>
+                            <span class="preco">R$ {{ item.subtotal|floatformat:"2" }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+                <p class="fs-5 fw-bold border-top pt-3">Total: R$ {{ pedido.total|floatformat:"2" }}</p>
+                <p class="mb-1">Como receber: {{ pedido.get_tipo_display }}</p>
+                {% if pedido.endereco %}
+                    <p class="mb-0">Endereço: {{ pedido.endereco }}</p>
+                {% endif %}
+            </div>
+
+            <a class="btn btn-padaria mt-4" href="{% url 'loja:catalogo' %}">Voltar para o catálogo</a>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'loja/base.html' %}
+
+{% block titulo %}Carrinho - Pão &amp; Prosa{% endblock %}
+
+{% block conteudo %}
+    <div class="container mt-4">
+        <div class="col-lg-8 mx-auto">
+            <h1>Carrinho</h1>
+
+            {% if itens %}
+                <ul class="list-unstyled">
+                    {% for item in itens %}
+                        <li class="produto">
+                            <div class="linha-cardapio">
+                                <h2>{{ item.produto.nome }}</h2>
+                                <span class="pontilhado" aria-hidden="true"></span>
+                                <span class="preco">R$ {{ item.subtotal|floatformat:"2" }}</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <span>{{ item.quantidade }} x R$ {{ item.produto.preco|floatformat:"2" }}</span>
+                                <form method="post" action="{% url 'loja:remover' item.produto.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">Remover</button>
+                                </form>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+                <p class="fs-4 fw-bold text-end">Total: R$ {{ total|floatformat:"2" }}</p>
+                <div class="d-flex flex-wrap justify-content-between gap-2">
+                    <a class="btn btn-link px-0" href="{% url 'loja:catalogo' %}">Continuar escolhendo</a>
+                    <a class="btn btn-padaria btn-lg" href="{% url 'loja:finalizar_pedido' %}">Finalizar pedido</a>
+                </div>
+            {% else %}
+                <div class="resumo mt-3">
+                    <p>Seu carrinho está vazio.</p>
+                    <a class="btn btn-padaria" href="{% url 'loja:catalogo' %}">Escolher produtos</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

@@ -6,7 +6,9 @@ Site de uma padaria fictícia com sistema de pedidos online, desenvolvido como a
 
 Permitir que os clientes visualizem os produtos, adicionem itens ao carrinho e façam pedidos sem enfrentar filas e sem precisar ir até a padaria apenas para consultar o que está disponível.
 
-O sistema será desenvolvido aos poucos. Até agora o projeto tem a configuração inicial e uma primeira página simples: catálogo, carrinho, pedidos e interface visual ainda não foram implementados.
+O sistema será desenvolvido aos poucos. Até agora o projeto tem a página inicial, o cadastro de produtos pelo painel de administração (`/admin/`), o catálogo (`/catalogo/`), o carrinho (`/carrinho/`) e os pedidos (`/pedido/`), com retirada ou entrega e sem exigir login. O visual usa Bootstrap 5.3, carregado pela internet, com ajustes em `loja/static/loja/estilo.css`. O pagamento online ainda não foi implementado.
+
+Para cadastrar produtos, crie antes um usuário administrador com `.\venv\Scripts\python.exe manage.py createsuperuser`.
 
 ## Tecnologias
 
@@ -14,7 +16,7 @@ O sistema será desenvolvido aos poucos. Até agora o projeto tem a configuraç�
 - Django 5.2
 - SQLite
 - HTML e CSS
-- Bootstrap (previsto para as próximas etapas)
+- Bootstrap 5.3
 
 ## Estrutura
 

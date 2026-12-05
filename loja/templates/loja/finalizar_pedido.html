@@ -1,0 +1,68 @@
+{% extends 'loja/base.html' %}
+
+{% block titulo %}Finalizar pedido - Pão &amp; Prosa{% endblock %}
+
+{% block conteudo %}
+    <div class="container mt-4">
+        <h1>Finalizar pedido</h1>
+
+        {% if mudou %}
+            <div class="alert alert-warning" role="alert">
+                Um produto do seu carrinho ficou indisponível e foi retirado. Confira o resumo e confirme novamente.
+            </div>
+        {% endif %}
+
+        <div class="row g-4 mt-1">
+            <div class="col-lg-7">
+                <h2>Seus dados</h2>
+                <form method="post" action="{% url 'loja:finalizar_pedido' %}">
+                    {% csrf_token %}
+                    {{ formulario.non_field_errors }}
+
+                    {% for campo in formulario %}
+                        <div class="mb-3">
+                            {% if campo.name == 'tipo' %}
+                                <fieldset>
+                                    <legend class="fs-6">{{ campo.label }}</legend>
+                                    {% for opcao in campo %}
+                                        <div class="form-check">
+                                            {{ opcao.tag }}
+                                            <label class="form-check-label" for="{{ opcao.id_for_label }}">{{ opcao.choice_label }}</label>
+                                        </div>
+                                    {% endfor %}
+                                </fieldset>
+                            {% else %}
+                                <label class="form-label" for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+                                {{ campo }}
+                                {% if campo.help_text %}
+                                    <div class="form-text">{{ campo.help_text }}</div>
+                                {% endif %}
+                            {% endif %}
+                            {% for erro in campo.errors %}
+                                <div class="text-danger mt-1">{{ erro }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+
+                    <button type="submit" class="btn btn-padaria btn-lg">Confirmar pedido</button>
+                </form>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="resumo">
+                    <h2>Resumo</h2>
+                    <ul class="list-unstyled">
+                        {% for item in itens %}
+                            <li class="d-flex justify-content-between gap-3 py-1">
+                                <span>{{ item.quantidade }} x {{ item.produto.nome }}</span>
+                                <span class="preco">R$ {{ item.subtotal|floatformat:"2" }}</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                    <p class="fs-5 fw-bold border-top pt-3">Total: R$ {{ total|floatformat:"2" }}</p>
+                    <a href="{% url 'loja:carrinho' %}">Alterar o carrinho</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

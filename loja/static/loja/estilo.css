@@ -1,0 +1,119 @@
+/* Cores da padaria */
+:root {
+    --crosta: #5a3418;
+    --crosta-escura: #3d220e;
+    --trigo: #f2c14e;
+    --farinha: #fbf6ec;
+    --cafe: #2b1d12;
+    --bs-body-color: var(--cafe);
+    --bs-link-color: var(--crosta);
+    --bs-link-hover-color: var(--crosta-escura);
+    --bs-link-color-rgb: 90, 52, 24;
+    --bs-link-hover-color-rgb: 61, 34, 14;
+}
+
+h1, h2, .marca {
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    font-weight: 800;
+}
+
+h2 {
+    font-size: 1.35rem;
+}
+
+/* Menu e toldo */
+.menu {
+    background: var(--crosta);
+}
+
+.menu a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.menu a:hover {
+    color: var(--trigo);
+}
+
+.menu a:focus-visible {
+    outline: 3px solid var(--trigo);
+    outline-offset: 4px;
+}
+
+.marca {
+    font-size: 1.6rem;
+}
+
+/* A borda ondulada imita o toldo na frente de uma padaria */
+.toldo {
+    height: 14px;
+    background: radial-gradient(circle at 14px 0, var(--crosta) 13px, transparent 14px) repeat-x;
+    background-size: 28px 14px;
+}
+
+/* Página inicial */
+.destaque {
+    background: var(--trigo);
+    padding: 4rem 0;
+    margin-top: 1.5rem;
+}
+
+.destaque h1 {
+    font-size: clamp(2.8rem, 9vw, 5.5rem);
+    line-height: 1;
+}
+
+.passos li {
+    margin-bottom: 0.75rem;
+}
+
+/* Catálogo no formato de cardápio, com pontilhado até o preço */
+.produto {
+    border-bottom: 1px solid #e8dcc8;
+    padding: 1.5rem 0;
+}
+
+.linha-cardapio {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+}
+
+.linha-cardapio h2 {
+    margin: 0;
+}
+
+.pontilhado {
+    flex: 1;
+    min-width: 1.5rem;
+    border-bottom: 3px dotted #c9a97a;
+}
+
+.preco {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Botões */
+.btn-padaria {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--crosta);
+    --bs-btn-border-color: var(--crosta);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--crosta-escura);
+    --bs-btn-hover-border-color: var(--crosta-escura);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--crosta-escura);
+    --bs-btn-active-border-color: var(--crosta-escura);
+    --bs-btn-focus-shadow-rgb: 242, 193, 78;
+}
+
+.resumo {
+    background: var(--farinha);
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+}
+
+.rodape {
+    background: var(--farinha);
+}

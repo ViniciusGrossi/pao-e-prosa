@@ -1,13 +1,21 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pão &amp; Prosa</title>
-</head>
-<body>
-    <h1>Pão &amp; Prosa</h1>
-    <p>Bem-vindo à nossa padaria!</p>
-    <p>Em breve você vai poder ver os produtos e fazer seu pedido pela internet, sem enfrentar filas.</p>
-</body>
-</html>
+{% extends 'loja/base.html' %}
+
+{% block conteudo %}
+    <section class="destaque">
+        <div class="container">
+            <h1>Pão &amp; Prosa</h1>
+            <p class="fs-4 mt-3">Bem-vindo à nossa padaria!</p>
+            <p class="col-lg-7">Faça seu pedido pela internet, sem enfrentar filas.</p>
+            <a class="btn btn-padaria btn-lg mt-2" href="{% url 'loja:catalogo' %}">Ver o catálogo de produtos</a>
+        </div>
+    </section>
+
+    <section class="container mt-5">
+        <h2>Como pedir</h2>
+        <ol class="passos col-lg-7 mt-3">
+            <li>Escolha os produtos no catálogo e adicione ao carrinho.</li>
+            <li>Confira o total e informe seu nome e telefone.</li>
+            <li>Retire na padaria ou receba em casa.</li>
+        </ol>
+    </section>
+{% endblock %}
