@@ -6,7 +6,7 @@ Site de uma padaria fictícia com sistema de pedidos online, desenvolvido como a
 
 Permitir que os clientes visualizem os produtos, adicionem itens ao carrinho e façam pedidos sem enfrentar filas e sem precisar ir até a padaria apenas para consultar o que está disponível.
 
-O sistema será desenvolvido aos poucos. A etapa atual contém somente a configuração inicial do projeto: catálogo, carrinho, pedidos e interface visual ainda não foram implementados.
+O sistema será desenvolvido aos poucos. Até agora o projeto tem a configuração inicial e uma primeira página simples: catálogo, carrinho, pedidos e interface visual ainda não foram implementados.
 
 ## Tecnologias
 
