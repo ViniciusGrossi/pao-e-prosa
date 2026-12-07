@@ -1,33 +1,27 @@
 # Pão & Prosa
 
-Site de uma padaria fictícia com sistema de pedidos online, desenvolvido como atividade acadêmica do curso de Análise e Desenvolvimento de Sistemas do IESB.
+Site de uma padaria fictícia, feito como trabalho da disciplina de Construção de Backend (Análise e Desenvolvimento de Sistemas, IESB).
 
-## Objetivo
+O problema do trabalho é que os clientes enfrentam filas longas e precisam ir até a padaria para comprar. No site o cliente vê os produtos, coloca no carrinho e faz o pedido pela internet, para retirar na padaria ou receber em casa.
 
-Permitir que os clientes visualizem os produtos, adicionem itens ao carrinho e façam pedidos sem enfrentar filas e sem precisar ir até a padaria apenas para consultar o que está disponível.
+## O que o site tem
 
-O sistema será desenvolvido aos poucos. Até agora o projeto tem a página inicial, o cadastro de produtos pelo painel de administração (`/admin/`), o catálogo (`/catalogo/`), o carrinho (`/carrinho/`) e os pedidos (`/pedido/`), com retirada ou entrega e sem exigir login. O visual usa Bootstrap 5.3, carregado pela internet, com ajustes em `loja/static/loja/estilo.css`. O pagamento online ainda não foi implementado.
-
-Para cadastrar produtos, crie antes um usuário administrador com `.\venv\Scripts\python.exe manage.py createsuperuser`.
+- Página inicial
+- Catálogo com os produtos que estão no banco de dados
+- Carrinho de compras
+- Pedido com retirada ou entrega
+- Painel de administração do Django para cadastrar produtos e ver os pedidos
 
 ## Tecnologias
 
 - Python
 - Django 5.2
 - SQLite
-- HTML e CSS
-- Bootstrap 5.3
-
-## Estrutura
-
-- `config/`: configurações e rotas principais do projeto
-- `loja/`: aplicação onde ficarão as funcionalidades da padaria
-- `manage.py`: utilitário de comandos do Django
-- `requirements.txt`: dependências do projeto
+- HTML, CSS e Bootstrap 5.3
 
 ## Como executar (Windows / PowerShell)
 
-Na pasta do projeto, crie o ambiente virtual:
+Crie o ambiente virtual:
 
 ```powershell
 python -m venv venv
@@ -39,7 +33,7 @@ Instale as dependências:
 .\venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Crie o arquivo `.env` com uma chave secreta nova. Ele fica fora do Git, então cada computador precisa do seu:
+Crie o arquivo `.env` com uma chave secreta. Ele não vai para o GitHub, então cada computador precisa do seu:
 
 ```powershell
 .\venv\Scripts\python.exe -c "from django.core.management.utils import get_random_secret_key as g; open('.env','x',encoding='utf-8').write('SECRET_KEY=' + g() + '\n')"
@@ -51,10 +45,22 @@ Crie o banco de dados:
 .\venv\Scripts\python.exe manage.py migrate
 ```
 
+Crie um usuário para entrar no painel de administração:
+
+```powershell
+.\venv\Scripts\python.exe manage.py createsuperuser
+```
+
 Inicie o servidor:
 
 ```powershell
 .\venv\Scripts\python.exe manage.py runserver
 ```
 
-Depois acesse http://127.0.0.1:8000/ no navegador. Para encerrar o servidor, pressione `Ctrl+C`.
+Depois acesse http://127.0.0.1:8000/ no navegador. O painel de administração fica em http://127.0.0.1:8000/admin/, onde dá para cadastrar os produtos.
+
+Para rodar os testes:
+
+```powershell
+.\venv\Scripts\python.exe manage.py test
+```
