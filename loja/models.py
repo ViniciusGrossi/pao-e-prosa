@@ -7,7 +7,7 @@ from django.db import models
 class Produto(models.Model):
     nome = models.CharField('nome', max_length=100)
     descricao = models.TextField('descrição', blank=True)
-    # DecimalField evita os erros de arredondamento que o float teria com dinheiro
+    # DecimalField para dinheiro, o float erra nos centavos
     preco = models.DecimalField(
         'preço (R$)',
         max_digits=8,
@@ -52,10 +52,10 @@ class Pedido(models.Model):
 
 class ItemPedido(models.Model):
     pedido = models.ForeignKey(Pedido, on_delete=models.CASCADE, related_name='itens')
-    # PROTECT impede apagar um produto que já aparece em algum pedido
+    # PROTECT não deixa apagar produto que já está em um pedido
     produto = models.ForeignKey(Produto, on_delete=models.PROTECT, verbose_name='produto')
     quantidade = models.PositiveIntegerField('quantidade')
-    # O preço é copiado para o pedido não mudar se o produto ficar mais caro depois
+    # o preço é copiado para o pedido não mudar se o produto aumentar
     preco_unitario = models.DecimalField('preço unitário (R$)', max_digits=8, decimal_places=2)
 
     class Meta:

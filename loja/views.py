@@ -7,18 +7,18 @@ from .models import ItemPedido, Pedido, Produto
 
 
 def inicio(request):
-    # Monta a página inicial a partir do template
+    # mostra a página inicial
     return render(request, 'loja/inicio.html')
 
 
 def catalogo(request):
-    # Só os produtos marcados como disponíveis aparecem no site
+    # só os produtos disponíveis aparecem no site
     produtos = Produto.objects.filter(disponivel=True)
     return render(request, 'loja/catalogo.html', {'produtos': produtos})
 
 
 def montar_carrinho(request):
-    # O carrinho fica na sessão, no formato {"id do produto": quantidade}
+    # o carrinho fica na sessão: {"id do produto": quantidade}
     quantidades = request.session.get('carrinho', {})
     produtos = Produto.objects.filter(id__in=quantidades.keys(), disponivel=True)
 
@@ -42,7 +42,7 @@ def finalizar_pedido(request):
     itens, total = montar_carrinho(request)
     quantidades = request.session.get('carrinho', {})
 
-    # Se algum produto ficou indisponível, tira do carrinho e avisa o cliente
+    # se algum produto ficou indisponível, tira do carrinho e avisa
     mudou = len(itens) < len(quantidades)
     if mudou:
         request.session['carrinho'] = {
@@ -55,7 +55,7 @@ def finalizar_pedido(request):
     formulario = PedidoForm(request.POST if request.method == 'POST' else None)
 
     if formulario.is_valid() and not mudou:
-        # atomic: ou o pedido é salvo com todos os itens, ou nada é salvo
+        # atomic: salva o pedido com todos os itens ou não salva nada
         with transaction.atomic():
             pedido = formulario.save()
             for item in itens:
@@ -74,7 +74,7 @@ def finalizar_pedido(request):
 
 
 def pedido_confirmado(request):
-    # O número vem da sessão, então ninguém vê o pedido de outra pessoa pelo endereço
+    # o número vem da sessão, assim ninguém vê o pedido de outra pessoa
     pedido = Pedido.objects.filter(id=request.session.get('ultimo_pedido')).first()
     if pedido is None:
         return redirect('loja:catalogo')
@@ -88,7 +88,7 @@ def adicionar_ao_carrinho(request, produto_id):
     quantidades = request.session.get('carrinho', {})
     chave = str(produto.id)
     quantidades[chave] = quantidades.get(chave, 0) + 1
-    # Atribuir de novo faz o Django perceber a mudança e salvar a sessão
+    # precisa atribuir de novo para o Django salvar a sessão
     request.session['carrinho'] = quantidades
 
     return redirect('loja:carrinho')

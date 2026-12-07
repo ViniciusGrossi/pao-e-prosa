@@ -20,7 +20,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
-# Lê as variáveis do arquivo .env, que fica fora do Git
+# lê o arquivo .env, que não vai para o Git
 arquivo_env = BASE_DIR / '.env'
 if arquivo_env.exists():
     for linha in arquivo_env.read_text(encoding='utf-8').splitlines():
@@ -46,7 +46,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    # Aplicação principal da padaria
+    # app da padaria
     'loja',
 ]
 
@@ -113,7 +113,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
-# Português do Brasil: preços com vírgula e painel de administração traduzido
+# português do Brasil
 LANGUAGE_CODE = 'pt-br'
 
 TIME_ZONE = 'America/Sao_Paulo'

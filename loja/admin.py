@@ -20,5 +20,5 @@ class PedidoAdmin(admin.ModelAdmin):
     list_display = ['id', 'nome', 'telefone', 'tipo', 'total', 'criado_em']
     list_filter = ['tipo', 'criado_em']
     search_fields = ['nome', 'telefone']
-    # Mostra os itens dentro da tela do próprio pedido
+    # mostra os itens dentro do pedido
     inlines = [ItemPedidoInline]

@@ -110,7 +110,7 @@ class CarrinhoTests(TestCase):
         self.assertEqual(resposta.context['total'], 0)
 
     def test_botao_do_catalogo_envia_o_token_de_seguranca(self):
-        # O cliente de teste normal ignora o CSRF, por isso este liga a checagem
+        # o cliente normal ignora o CSRF, esse aqui não
         navegador = Client(enforce_csrf_checks=True)
         pagina = navegador.get('/catalogo/')
         self.assertContains(pagina, f'action="/carrinho/adicionar/{self.sonho.id}/"')
@@ -203,7 +203,7 @@ class PedidoTests(TestCase):
 
         self.assertContains(resposta, 'ficou indisponível')
         self.assertEqual(Pedido.objects.count(), 0)
-        # Depois do aviso, o cliente pode confirmar o resumo atualizado
+        # depois do aviso o cliente confirma o pedido atualizado
         self.assertRedirects(self.enviar(), '/pedido/confirmado/')
 
     def test_confirmacao_nao_aparece_para_quem_nao_fez_pedido(self):
